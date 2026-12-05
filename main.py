@@ -40,11 +40,17 @@ ENTRY = (
 
 
 def write_entry(output_dir):
-    """Write ENTRY to entry.txt inside output_dir, no trailing newline."""
+    """Write ENTRY to entry.txt inside output_dir, no trailing newline.
+
+    The output file is chmodded 0644 so the grader (which collects the
+    output as a different user than the one running the program) can
+    always read it, whatever the sandbox umask is.
+    """
     os.makedirs(output_dir, exist_ok=True)
     path = os.path.join(output_dir, "entry.txt")
     with open(path, "w", encoding="utf-8") as f:
         f.write(ENTRY)
+    os.chmod(path, 0o644)
     return path
 
 
